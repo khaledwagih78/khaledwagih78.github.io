@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المحل — منتجاتنا</title>
+  <meta name="description" content="موبايلات وقطع غيار وإكسسوارات بأفضل الأسعار." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- الهيدر -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html">
+        <span class="brand-logo" id="brandLogo">م</span>
+        <span class="brand-text">
+          <span class="brand-name" id="shopName">المحل</span>
+          <span class="brand-tag" id="shopTag">منتجاتنا</span>
+        </span>
+      </a>
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" placeholder="ابحث عن منتج، ماركة، موديل…" />
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-wa" id="waHeader" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38a9.86 9.86 0 0 0 4.74 1.2c5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2Zm5.8 14.1c-.24.68-1.42 1.3-1.95 1.34-.5.05-1.14.07-1.84-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5-4.43-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.24 1.62 2.01 1.12 1 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.24.66-.15.27.1 1.7.8 1.99.95.3.14.5.22.57.34.07.12.07.68-.17 1.36Z"/></svg>
+          اطلب على واتساب
+        </a>
+        <a class="icon-btn" href="admin.html" title="لوحة التحكم">⚙️ الإدارة</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- الهيرو -->
+  <section class="hero">
+    <div class="container">
+      <h1 id="heroTitle">أهلاً بيك في محلنا</h1>
+      <p id="heroText">اتصفّح منتجاتنا من موبايلات وقطع غيار وإكسسوارات — واطلب اللي يعجبك مباشرة على واتساب.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#products">🛍️ تصفّح المنتجات</a>
+        <a class="btn btn-wa" id="waHero" target="_blank" rel="noopener">تواصل معنا</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- شرائح الأقسام -->
+  <div class="filters" id="filters">
+    <div class="container chips" id="chips"></div>
+  </div>
+
+  <!-- المنتجات -->
+  <main class="container" id="products">
+    <div class="section-head">
+      <h2 id="sectionTitle">كل المنتجات</h2>
+      <span class="count" id="resultCount"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 id="footName">المحل</h3>
+        <p id="footAbout" style="font-size:14px;color:#94a3b8;max-width:320px"></p>
+      </div>
+      <div>
+        <h3>تواصل معنا</h3>
+        <div class="footer-contact">
+          <a id="footPhone" href="#">📞 <span></span></a>
+          <a id="footWa" href="#" target="_blank" rel="noopener">💬 واتساب</a>
+          <span id="footAddress">📍 </span>
+        </div>
+      </div>
+      <div>
+        <h3>الأقسام</h3>
+        <div class="footer-contact" id="footCats"></div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> <span id="footName2">المحل</span> — جميع الحقوق محفوظة.</span>
+      <a href="admin.html">لوحة التحكم</a>
+    </div>
+  </footer>
+
+  <!-- مودال تفاصيل المنتج -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="dName">المنتج</h3>
+        <button class="close-x" data-close>×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-media" id="dMedia"></div>
+        <div class="card-brand" id="dBrand"></div>
+        <div class="price-row" style="margin:8px 0 14px">
+          <span class="price" id="dPrice"></span>
+          <span class="old-price" id="dOld"></span>
+        </div>
+        <p id="dDesc" style="color:var(--ink-soft)"></p>
+        <div id="dStock" style="margin:10px 0;font-weight:700"></div>
+        <a class="btn btn-wa" id="dWa" target="_blank" rel="noopener" style="width:100%;justify-content:center;padding:12px">
+          💬 اطلب هذا المنتج على واتساب
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

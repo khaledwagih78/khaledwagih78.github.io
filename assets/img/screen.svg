@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2ff"/><stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect x="120" y="45" width="160" height="210" rx="16" fill="#1f2437"/>
+  <rect x="130" y="58" width="140" height="184" rx="8" fill="url(#g)"/>
+  <path d="M130 185 L190 120 L225 158 L255 128 L270 142 V234 a8 8 0 0 1-8 8 H138 a8 8 0 0 1-8-8 Z" fill="#818cf8" opacity=".55"/>
+  <circle cx="165" cy="92" r="12" fill="#f59e0b"/>
+  <rect x="300" y="90" width="52" height="120" rx="10" fill="#4f46e5" opacity=".12"/>
+  <rect x="312" y="104" width="28" height="4" rx="2" fill="#4f46e5" opacity=".4"/>
+  <rect x="312" y="118" width="20" height="4" rx="2" fill="#4f46e5" opacity=".3"/>
+  <text x="200" y="278" font-family="Cairo, sans-serif" font-size="18" font-weight="700" fill="#4f46e5" text-anchor="middle">شاشة بديلة</text>
+</svg>

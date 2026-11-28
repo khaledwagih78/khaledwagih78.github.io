@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2ff"/><stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="fill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect x="90" y="110" width="200" height="90" rx="16" fill="#1f2437"/>
+  <rect x="100" y="120" width="150" height="70" rx="9" fill="url(#fill)"/>
+  <rect x="290" y="135" width="20" height="40" rx="6" fill="#1f2437"/>
+  <path d="M168 128 L150 160 H170 L158 184 L196 148 H174 Z" fill="#ffffff"/>
+  <circle cx="320" cy="78" r="26" fill="#f59e0b" opacity=".2"/>
+  <circle cx="86" cy="222" r="30" fill="#16a34a" opacity=".12"/>
+  <text x="190" y="246" font-family="Cairo, sans-serif" font-size="18" font-weight="700" fill="#16a34a" text-anchor="middle">بطارية بديلة</text>
+</svg>

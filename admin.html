@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم — المحل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="admin-bg">
+  <div class="admin-shell">
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <span class="brand-logo" style="width:40px;height:40px">⚙️</span>
+        <h1>لوحة تحكم المحل</h1>
+        <a class="btn btn-primary" href="index.html" target="_blank" style="margin-inline-start:auto">👁️ معاينة الموقع</a>
+      </div>
+
+      <div class="admin-content">
+        <div class="callout">
+          💡 كل التعديلات بتتحفظ تلقائياً في المتصفح. علشان متخسرش بياناتك، اعمل <b>نسخة احتياطية</b> من تبويب "نسخة احتياطية" بين الحين والآخر، واحتفظ بالملف في مكان آمن.
+        </div>
+
+        <!-- إحصائيات -->
+        <div class="stat-row" id="stats"></div>
+
+        <!-- تبويبات -->
+        <div class="tabs">
+          <button class="tab active" data-tab="products">📦 المنتجات</button>
+          <button class="tab" data-tab="categories">🗂️ الأقسام</button>
+          <button class="tab" data-tab="settings">🏪 بيانات المحل</button>
+          <button class="tab" data-tab="backup">💾 نسخة احتياطية</button>
+        </div>
+
+        <!-- تبويب المنتجات -->
+        <section data-panel="products">
+          <div class="panel" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <button class="btn btn-primary" id="addProductBtn">+ إضافة منتج جديد</button>
+            <div class="search-box" style="max-width:300px;margin:0">
+              <input type="search" id="adminSearch" placeholder="ابحث في المنتجات…" />
+            </div>
+            <select class="btn" id="adminCatFilter" style="padding:9px 14px"></select>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>الصورة</th><th>الاسم</th><th>القسم</th><th>السعر</th><th>الحالة</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="productRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- تبويب الأقسام -->
+        <section data-panel="categories" hidden>
+          <div class="panel">
+            <h2>الأقسام</h2>
+            <p style="color:var(--ink-soft);font-size:14px">الأقسام بتظهر كشرائح فلترة في الموقع. "الأجهزة" قسم أساسي.</p>
+            <div style="display:flex;gap:10px;margin:14px 0">
+              <input type="text" id="newCat" placeholder="اسم القسم الجديد" style="flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit" />
+              <button class="btn btn-primary" id="addCatBtn">إضافة</button>
+            </div>
+            <div class="cat-list" id="catList"></div>
+          </div>
+        </section>
+
+        <!-- تبويب بيانات المحل -->
+        <section data-panel="settings" hidden>
+          <div class="panel">
+            <h2>بيانات المحل</h2>
+            <div class="field">
+              <label>شعار المحل (اختياري)</label>
+              <div class="img-drop" id="logoDrop">📷 اضغط لاختيار صورة الشعار</div>
+              <input type="file" id="logoFile" accept="image/*" hidden />
+              <img class="img-preview" id="logoPreview" hidden />
+            </div>
+            <div class="field">
+              <label>اسم المحل</label>
+              <input type="text" id="setShopName" />
+            </div>
+            <div class="field">
+              <label>الوصف المختصر (يظهر تحت الاسم)</label>
+              <input type="text" id="setTagline" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>رقم التليفون</label>
+                <input type="text" id="setPhone" placeholder="01000000000" />
+              </div>
+              <div class="field">
+                <label>رقم واتساب (بصيغة دولية)</label>
+                <input type="text" id="setWa" placeholder="201000000000" />
+                <div class="hint">مثال لمصر: 20 + الرقم بدون الصفر — 201012345678</div>
+              </div>
+            </div>
+            <div class="field">
+              <label>العنوان</label>
+              <input type="text" id="setAddress" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>عملة الأسعار</label>
+                <input type="text" id="setCurrency" placeholder="ج.م" />
+              </div>
+            </div>
+            <div class="field">
+              <label>نبذة عن المحل (تظهر في الفوتر)</label>
+              <textarea id="setAbout"></textarea>
+            </div>
+            <button class="btn btn-primary" id="saveSettingsBtn">💾 حفظ البيانات</button>
+          </div>
+        </section>
+
+        <!-- تبويب النسخ الاحتياطي -->
+        <section data-panel="backup" hidden>
+          <div class="panel">
+            <h2>نسخة احتياطية</h2>
+            <p style="color:var(--ink-soft);font-size:14px">احفظ كل منتجاتك وإعداداتك في ملف واحد، واسترجعها في أي وقت أو على أي جهاز.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+              <button class="btn btn-primary" id="exportBtn">⬇️ تنزيل نسخة احتياطية</button>
+              <button class="btn" id="importBtn">⬆️ استيراد من ملف</button>
+              <input type="file" id="importFile" accept="application/json,.json" hidden />
+            </div>
+          </div>
+          <div class="panel">
+            <h2>استيراد من نظام الـ ERP</h2>
+            <p style="color:var(--ink-soft);font-size:14px">لو عندك ملف أصناف مُصدَّر من نظام الـ ERP (مصفوفة <code>items</code> بصيغة JSON)، تقدر تستورد منتجاتك منه مباشرة.</p>
+            <div style="margin-top:12px">
+              <button class="btn" id="erpBtn">📥 استيراد أصناف الـ ERP</button>
+              <input type="file" id="erpFile" accept="application/json,.json" hidden />
+            </div>
+          </div>
+          <div class="panel">
+            <h2 style="color:var(--danger)">منطقة الخطر</h2>
+            <button class="btn" id="resetBtn" style="border-color:var(--danger);color:var(--danger)">🗑️ إعادة التعيين للبيانات الافتراضية</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- مودال إضافة/تعديل منتج -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="pmTitle">إضافة منتج</h3>
+        <button class="close-x" data-close>×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="pmId" />
+        <div class="field">
+          <label>صورة المنتج</label>
+          <div class="img-drop" id="pmImgDrop">📷 اضغط لاختيار صورة</div>
+          <input type="file" id="pmImgFile" accept="image/*" hidden />
+          <img class="img-preview" id="pmImgPreview" hidden />
+        </div>
+        <div class="field">
+          <label>اسم المنتج *</label>
+          <input type="text" id="pmName" placeholder="مثال: شاشة Samsung A14 أصلية" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>القسم *</label>
+            <select id="pmCategory"></select>
+          </div>
+          <div class="field">
+            <label>الماركة</label>
+            <input type="text" id="pmBrand" placeholder="Samsung / Apple …" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>السعر *</label>
+            <input type="number" id="pmPrice" min="0" step="0.01" placeholder="0" />
+          </div>
+          <div class="field">
+            <label>السعر قبل الخصم (اختياري)</label>
+            <input type="number" id="pmOldPrice" min="0" step="0.01" placeholder="0" />
+          </div>
+        </div>
+        <div class="field">
+          <label>الباركود / الكود (اختياري)</label>
+          <input type="text" id="pmBarcode" />
+        </div>
+        <div class="field">
+          <label>الوصف</label>
+          <textarea id="pmDesc" placeholder="تفاصيل المنتج…"></textarea>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="pmInStock" checked />
+          <label for="pmInStock">متوفر في المخزون</label>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="pmFeatured" />
+          <label for="pmFeatured">منتج مميز (يظهر بشارة "مميز")</label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" data-close>إلغاء</button>
+        <button class="btn btn-primary" id="pmSave">💾 حفظ المنتج</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
