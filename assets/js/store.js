@@ -10,7 +10,7 @@
 
   const KEYS = {
     products: 'shop_products_v1',
-    settings: 'shop_settings_v1',
+    settings: 'shop_settings_v2',
     categories: 'shop_categories_v1',
   };
 
@@ -29,8 +29,8 @@
   const DEFAULT_SETTINGS = {
     shopName: 'خالد لصيانة وقطع غيار المحمول',
     tagline: 'صيانة • قطع غيار • موبايلات • إكسسوارات — أسعار الجملة والقطاعي',
-    phone: '01000000000',
-    whatsapp: '201000000000', // رقم واتساب بصيغة دولية بدون + أو أصفار بادئة
+    phone: '01141402490',
+    whatsapp: '201141402490', // رقم واتساب بصيغة دولية بدون + أو أصفار بادئة
     address: 'العنوان هنا — عدّله من لوحة التحكم',
     currency: 'ج.م',
     logo: '', // صورة اختيارية (Data URL)
